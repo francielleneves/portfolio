@@ -1,0 +1,2 @@
+# Evita que o Git converta quebras de linha e corrompa o PDF
+*.pdf binary

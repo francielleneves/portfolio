@@ -1,0 +1,68 @@
+@import '@fontsource-variable/mona-sans/wdth.css';
+
+:root {
+  --bg: #0d1117;
+  --night: #07062b;
+  --raised: #161b26;
+  --line: #2b3240;
+  --ink: #f4f6fa;
+  --soft: #b4bdca;
+  --blue: #45dcff;
+  --violet: #a08cff;
+  --pink: #ff78ee;
+  --ring: linear-gradient(90deg, var(--blue), var(--violet), var(--pink));
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--soft);
+  font: 400 1.0625rem/1.6 'Mona Sans Variable', system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { color: var(--ink); line-height: 1.1; text-wrap: balance; }
+h1, h2 { font-stretch: 118%; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+h3 { font-size: 1.35rem; font-weight: 650; line-height: 1.25; }
+p { text-wrap: pretty; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.band { padding-block: clamp(72px, 10vw, 128px); }
+.night { background: var(--night); }
+
+/* Título com linha embaixo, como nos READMEs do GitHub */
+.title { padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: clamp(32px, 5vw, 56px); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 22px;
+  border: 1px solid #596377; border-radius: 6px;
+  background: transparent; color: var(--ink);
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+.btn:hover { border-color: var(--blue); box-shadow: 0 0 18px -4px var(--blue); }
+.btn.main { background: var(--ink); border-color: var(--ink); color: #0d1117; }
+.btn.main:hover { box-shadow: -8px 0 28px -8px var(--blue), 8px 0 28px -8px var(--pink); }
+.btn.off { border-style: dashed; color: var(--soft); font-weight: 450; cursor: default; }
+.btn.off:hover { border-color: #596377; box-shadow: none; }
+
+.link { color: var(--ink); font-weight: 600; text-underline-offset: 5px; text-decoration-color: var(--violet); }
+.link:hover { text-decoration-color: var(--pink); text-decoration-thickness: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
